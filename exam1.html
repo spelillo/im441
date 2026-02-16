@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IM441 Exam 1 Practice</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #1a73e8; }
+        .tabs { display: flex; border-bottom: 2px solid #ddd; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn { flex: 1; min-width: 150px; padding: 15px; cursor: pointer; border: none; background: #eee; font-size: 1.1em; font-weight: bold; transition: 0.3s; }
+        .tab-btn.active { background: #1a73e8; color: white; }
+        .exam-content { display: none; }
+        .exam-content.active { display: block; }
+        .q-block { background: #fafafa; border-left: 5px solid #1a73e8; padding: 15px; margin-bottom: 20px; border-radius: 4px; }
+        .q-text { font-weight: bold; display: block; margin-bottom: 10px; }
+        .options button { display: block; width: 100%; text-align: left; padding: 10px; margin: 5px 0; border: 1px solid #ccc; border-radius: 6px; background: white; cursor: pointer; }
+        .correct { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724; font-weight: bold; }
+        .wrong { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+        textarea { width: 100%; height: 60px; margin: 10px 0; padding: 10px; border-radius: 4px; border: 1px solid #ccc; font-family: inherit; }
+        .reveal-btn { background: #5f6368; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .answer-box { display: none; background: #fff3cd; padding: 15px; margin-top: 10px; border-radius: 4px; border-left: 5px solid #ffc107; font-style: italic; }
+        .section-tag { display: inline-block; background: #e8f0fe; color: #1a73e8; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin-bottom: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>IM441 Cybersecurity Exam 1 Practice</h1>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showExam(event, 'exam1')">Exam 1: Fundamentals</button>
+        <button class="tab-btn" onclick="showExam(event, 'exam2')">Exam 2: Social & Data</button>
+        <button class="tab-btn" onclick="showExam(event, 'exam3')">Exam 3: Malware & Tech</button>
+    </div>
+
+    <div id="exam1" class="exam-content active">
+        <h2>Exam 1: Core Definitions & Security Domains</h2>
+        <div class="section-tag">Multiple Choice (1-21)</div>
+        
+        <div class="q-block">
+            <span class="q-text">1. Which state of information occurs when data is being transmitted over a network?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">In-use</button>
+                <button onclick="check(this)" data-correct="false">At-rest</button>
+                <button onclick="check(this)" data-correct="true">In-transit</button>
+            </div>
+        </div>
+        
+
+        <div class="q-block">
+            <span class="q-text">2. Background checks and training for employees fall under which security domain?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Physical Security</button>
+                <button onclick="check(this)" data-correct="true">Personnel Security</button>
+                <button onclick="check(this)" data-correct="false">Operations Security</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">3. Which threat actor is an amateur who relies on pre-designed, intuitive tools?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Script Kiddies</button>
+                <button onclick="check(this)" data-correct="false">Brokers</button>
+                <button onclick="check(this)" data-correct="false">State-sponsored</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">4. What is the mean dwell time for an APT in the US and Europe?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">71 days</button>
+                <button onclick="check(this)" data-correct="true">177 days</button>
+                <button onclick="check(this)" data-correct="false">210 days</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">5. "Shadow IT" refers to:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Unauthorized use of personal apps or equipment by employees</button>
+                <button onclick="check(this)" data-correct="false">Hackers who work only at night</button>
+                <button onclick="check(this)" data-correct="false">The IT department's backup servers</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">6. A security flaw exploited before the victim even knows it exists is a:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Logic Bomb</button>
+                <button onclick="check(this)" data-correct="true">Zero Day</button>
+                <button onclick="check(this)" data-correct="false">Backdoor</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">7. A warning sign that an area is under surveillance is a ______ control.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Deterrent</button>
+                <button onclick="check(this)" data-correct="false">Corrective</button>
+                <button onclick="check(this)" data-correct="false">Detective</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">8. T/F: Security is the process, while information security is the goal.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">True</button>
+                <button onclick="check(this)" data-correct="true">False (Security is the goal; InfoSec is the process)</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">9. Which domain involves developing and enforcing effective info security policies?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Network Security</button>
+                <button onclick="check(this)" data-correct="true">Operations Security</button>
+                <button onclick="check(this)" data-correct="false">Physical Security</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">10. An APT is "Advanced" because:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">It is very fast</button>
+                <button onclick="check(this)" data-correct="true">It uses a full range of sophisticated techniques and tools</button>
+                <button onclick="check(this)" data-correct="false">It only targets government officials</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">11. A "Broker" is an individual who:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Sells knowledge of vulnerabilities to others</button>
+                <button onclick="check(this)" data-correct="false">Fixes broken computers</button>
+                <button onclick="check(this)" data-correct="false">Works for the FBI</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">12. T/F: State-sponsored actors target private companies as well as governments.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">13. Which control type stops an attack before it happens (e.g., a firewall)?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Preventative</button>
+                <button onclick="check(this)" data-correct="false">Detective</button>
+                <button onclick="check(this)" data-correct="false">Compensating</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">14. Detective controls are used:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Before an attack</button>
+                <button onclick="check(this)" data-correct="true">During an attack</button>
+                <button onclick="check(this)" data-correct="false">After an attack</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">15. An "Attack Vector" is:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">The pathway used to penetrate a system</button>
+                <button onclick="check(this)" data-correct="false">The person who launches the attack</button>
+                <button onclick="check(this)" data-correct="false">The software used for defense</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">16. T/F: Supply chain flaws fall under "Third Party" vulnerability categories.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">17. Which actor is most likely to avoid taking out-of-office time to maintain access?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Script Kiddie</button>
+                <button onclick="check(this)" data-correct="true">Insider Threat</button>
+                <button onclick="check(this)" data-correct="false">State-sponsored</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">18. Data saved on a hard drive is in which state?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">In-use</button>
+                <button onclick="check(this)" data-correct="true">At-rest</button>
+                <button onclick="check(this)" data-correct="false">In-transit</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">19. A motion detector is which type of control?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Detective</button>
+                <button onclick="check(this)" data-correct="false">Deterrent</button>
+                <button onclick="check(this)" data-correct="false">Corrective</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">20. T/F: "Configurations" vulnerabilities include using weak encryption.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">21. Which threat actor is highly skilled and supported by hostile governments?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Shadow IT</button>
+                <button onclick="check(this)" data-correct="true">State-sponsored</button>
+                <button onclick="check(this)" data-correct="false">Script Kiddie</button>
+            </div>
+        </div>
+
+        <div class="section-tag">Short Answer (22-26)</div>
+        <div class="q-block">
+            <span class="q-text">22. List the three states of information.</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">In-use (microprocessor), At-rest (storage), In-transit (network).</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">23. Define an Advanced Persistent Threat (APT).</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">A sophisticated long-term attack where tools extract data over an extended period with hard-to-detect access.</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">24. What is the difference between a Deterrent and a Preventative control?</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Deterrent discourages an attack before it happens (e.g., a sign), while Preventative stops it (e.g., a firewall).</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">25. Explain "Shadow IT."</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Employees using their own applications or equipment without the approval or knowledge of the IT department.</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">26. Identify the four security domains mentioned in the text.</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Physical, Personnel, Operations, and Network security.</div>
+        </div>
+    </div>
+
+    <div id="exam2" class="exam-content">
+        <h2>Exam 2: Social Engineering & Data Controls</h2>
+        <div class="section-tag">Multiple Choice (1-21)</div>
+        
+        
+        <div class="q-block">
+            <span class="q-text">1. Targeting "C-suite" executives with highly customized phishing is:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Spear Phishing</button>
+                <button onclick="check(this)" data-correct="true">Whaling</button>
+                <button onclick="check(this)" data-correct="false">Vishing</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">2. Which method involves an attacker searching through trash for memos or hardware?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Dumpster Diving</button>
+                <button onclick="check(this)" data-correct="false">Tailgating</button>
+                <button onclick="check(this)" data-correct="false">Shoulder Surfing</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">3. T/F: "Smishing" is phishing done via voice calls.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">True</button>
+                <button onclick="check(this)" data-correct="true">False (Smishing is via SMS/Text; Vishing is via voice)</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">4. Which social engineering principle relies on a "limited time" offer?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Authority</button>
+                <button onclick="check(this)" data-correct="true">Scarcity/Urgency</button>
+                <button onclick="check(this)" data-correct="false">Consensus</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">5. Following an authorized person through a secure door is:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Tailgating</button>
+                <button onclick="check(this)" data-correct="false">Watering Hole</button>
+                <button onclick="check(this)" data-correct="false">Pharming</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">6. Replacing sensitive data with a non-sensitive surrogate string is:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Data Masking</button>
+                <button onclick="check(this)" data-correct="true">Tokenization</button>
+                <button onclick="check(this)" data-correct="false">Data Minimization</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">7. T/F: "Google Dorking" is using advanced search techniques to find web information.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">8. Business Email Compromise (BEC) usually targets:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Financial workflows like wire transfers</button>
+                <button onclick="check(this)" data-correct="false">Social media passwords</button>
+                <button onclick="check(this)" data-correct="false">Physical access to servers</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">9. Using a fake site with a URL very similar to a real one (e.g., "gogle.com") is:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Typo Squatting</button>
+                <button onclick="check(this)" data-correct="false">Pharming</button>
+                <button onclick="check(this)" data-correct="false">XSS</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">10. T/F: "Familiarity" is a psychological principle used in social engineering.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">11. A "Watering Hole" attack targets:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Everyone in the world</button>
+                <button onclick="check(this)" data-correct="true">A specific small group visiting a common website</button>
+                <button onclick="check(this)" data-correct="false">Only mobile phone users</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">12. Which data control involves creating unintelligible copies of data?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Data Masking</button>
+                <button onclick="check(this)" data-correct="false">Data Minimization</button>
+                <button onclick="check(this)" data-correct="false">Shoulder Surfing</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">13. Pharming uses ________ to redirect a URL to a fraudulent IP address.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Malware</button>
+                <button onclick="check(this)" data-correct="false">Physical keys</button>
+                <button onclick="check(this)" data-correct="false">Phone calls</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">14. T/F: "Consensus" relies on the idea that if others are doing it, it must be safe.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">15. Data Minimization means:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Only collecting necessary personal information</button>
+                <button onclick="check(this)" data-correct="false">Using the smallest font for data</button>
+                <button onclick="check(this)" data-correct="false">Deleting all data every night</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">16. Where are original values stored in a tokenization system?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">In the cloud</button>
+                <button onclick="check(this)" data-correct="true">In a Token Vault</button>
+                <button onclick="check(this)" data-correct="false">On the user's phone</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">17. T/F: Spear phishing is a mass email approach.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">True</button>
+                <button onclick="check(this)" data-correct="true">False (Phishing is mass; Spear is targeted)</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">18. Which social engineering method involves "watching someone enter a password"?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Shoulder Surfing</button>
+                <button onclick="check(this)" data-correct="false">Tailgating</button>
+                <button onclick="check(this)" data-correct="false">Vishing</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">19. In a "USB Drop," an attacker:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Leaves infected USBs for victims to find</button>
+                <button onclick="check(this)" data-correct="false">Steals USBs from desks</button>
+                <button onclick="check(this)" data-correct="false">Emails a picture of a USB</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">20. T/F: Tokenization is reversible for authorized retrieval.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">21. "Intimidation" is a principle often paired with:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Authority</button>
+                <button onclick="check(this)" data-correct="false">Familiarity</button>
+                <button onclick="check(this)" data-correct="false">Data Masking</button>
+            </div>
+        </div>
+
+        <div class="section-tag">Short Answer (22-26)</div>
+        <div class="q-block">
+            <span class="q-text">22. Explain the psychological principle of "Consensus" in social engineering.</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Manipulating a victim by showing that others have already taken the action (e.g., "all your coworkers filled out this form").</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">23. List the three steps of the Tokenization process.</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Token Generation, Token Vault, Authorized Retrieval.</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">24. What is the main difference between Phishing and Spear Phishing?</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Phishing is a mass email sent to many; Spear Phishing is targeted at a specific person using personal details.</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">25. Define "Data Minimization."</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">The practice of only collecting personal information that is strictly necessary for a specific task.</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">26. Explain "Typo Squatting."</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Creating fake websites with URLs that are very similar to legitimate ones, hoping a user makes a typing error.</div>
+        </div>
+    </div>
+
+    <div id="exam3" class="exam-content">
+        <h2>Exam 3: Malware Types & Technical Defense</h2>
+        <div class="section-tag">Multiple Choice (1-21)</div>
+        
+        
+        <div class="q-block">
+            <span class="q-text">1. Which malware masquerades as a benign activity (like a game) but doesn't replicate?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Virus</button>
+                <button onclick="check(this)" data-correct="true">Trojan</button>
+                <button onclick="check(this)" data-correct="false">Worm</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">2. Which malware immediately searches for other endpoints to infect after entering a network?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Trojan</button>
+                <button onclick="check(this)" data-correct="false">Virus</button>
+                <button onclick="check(this)" data-correct="true">Worm</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">3. T/F: A "Split" virus adds code to the bottom of a benign program.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">True</button>
+                <button onclick="check(this)" data-correct="true">False (Appending adds to the bottom; Split spreads code throughout)</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">4. Which type of ransomware step involves moving across systems to find high-value targets?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Lateral Movement</button>
+                <button onclick="check(this)" data-correct="false">Privilege Escalation</button>
+                <button onclick="check(this)" data-correct="false">Exfiltration</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">5. Malware that targets OS core components to hide its presence is a:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">Logic Bomb</button>
+                <button onclick="check(this)" data-correct="true">Rootkit</button>
+                <button onclick="check(this)" data-correct="false">Keylogger</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">6. Static Analysis in anti-malware tools:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Compares data vs. a database of known signatures</button>
+                <button onclick="check(this)" data-correct="false">Uses algorithms to find new behaviors</button>
+                <button onclick="check(this)" data-correct="false">Only works on the network</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">7. T/F: XSS (Cross-Site Scripting) involves injecting malicious JavaScript.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">8. Which browser flag ensures a cookie is only accessed via HTTP requests?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="false">SameSite</button>
+                <button onclick="check(this)" data-correct="true">HttpOnly</button>
+                <button onclick="check(this)" data-correct="false">Logic Flag</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">9. Monitoring and response systems that centralize data from endpoints are called:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">EDR</button>
+                <button onclick="check(this)" data-correct="false">DNS</button>
+                <button onclick="check(this)" data-correct="false">XSS</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">10. T/F: A "Logic Bomb" remains dormant until a specified event triggers it.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">11. SSRF (Server-Side Request Forgery) causes a server-side app to:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Make requests to unintended locations</button>
+                <button onclick="check(this)" data-correct="false">Crash immediately</button>
+                <button onclick="check(this)" data-correct="false">Delete all cookies</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">12. Dynamic Analysis uses algorithms to establish:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Baselines for normal activity</button>
+                <button onclick="check(this)" data-correct="false">A list of all users</button>
+                <button onclick="check(this)" data-correct="false">A firewall rule</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">13. T/F: A "Backdoor" is installed by system creators to bypass normal security.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">14. Which malware type captures every keystroke?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Keylogger</button>
+                <button onclick="check(this)" data-correct="false">Trojan</button>
+                <button onclick="check(this)" data-correct="false">Worm</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">15. "SameSite Attribute" is used to mitigate:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Cross-origin info leakage</button>
+                <button onclick="check(this)" data-correct="false">Physical theft</button>
+                <button onclick="check(this)" data-correct="false">Logic bombs</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">16. T/F: A Virus replicates by modifying other programs.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">17. Ransomware "Exfiltration" is:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Stealing data to threaten release</button>
+                <button onclick="check(this)" data-correct="false">Encrypting files</button>
+                <button onclick="check(this)" data-correct="false">Asking for money</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">18. Buffer Overflow is an attempt to:</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Put more data in memory than it can hold</button>
+                <button onclick="check(this)" data-correct="false">Make the screen flash</button>
+                <button onclick="check(this)" data-correct="false">Connect to two Wi-Fi networks at once</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">19. T/F: CSRF uses an active session to submit requests for a user.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">True</button>
+                <button onclick="check(this)" data-correct="false">False</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">20. What does an EDR system allow security teams to do?</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Investigate suspicious behavior and respond to incidents</button>
+                <button onclick="check(this)" data-correct="false">Design websites</button>
+                <button onclick="check(this)" data-correct="false">Backup individual photos</button>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <span class="q-text">21. A Split Virus uses _______ to hide its code.</span>
+            <div class="options">
+                <button onclick="check(this)" data-correct="true">Jump instructions</button>
+                <button onclick="check(this)" data-correct="false">Email attachments</button>
+                <button onclick="check(this)" data-correct="false">Voice messages</button>
+            </div>
+        </div>
+
+        <div class="section-tag">Short Answer (22-26)</div>
+        <div class="q-block">
+            <span class="q-text">22. What is the main difference between a Virus and a Worm?</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">A virus replicates by modifying other programs/files; a worm spreads automatically through network vulnerabilities without modifying files.</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">23. Define "Rootkits."</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Malware that hides its presence and accesses lower layers of the OS (core components) to make alterations.</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">24. Explain "Dynamic Analysis" in anti-malware tools.</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Using algorithms to establish baselines of normal activity and identifying significant deviations from those baselines.</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">25. Identify the stages of a Ransomware attack cycle.</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">Access/Privilege Escalation, Lateral Movement, Data Exfiltration, and Encryption.</div>
+        </div>
+        <div class="q-block">
+            <span class="q-text">26. What does the "HttpOnly" flag do for a browser cookie?</span>
+            <textarea placeholder="Type answer here..."></textarea>
+            <button class="reveal-btn" onclick="reveal(this)">Reveal Answer</button>
+            <div class="answer-box">It informs the browser that the cookie should only be accessed through HTTP requests and not through scripts (like JavaScript).</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showExam(evt, examId) {
+        var i, content, tabs;
+        content = document.getElementsByClassName("exam-content");
+        for (i = 0; i < content.length; i++) { content[i].classList.remove("active"); }
+        tabs = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+        document.getElementById(examId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    function check(btn) {
+        const isCorrect = btn.getAttribute('data-correct') === 'true';
+        const parent = btn.closest('.options');
+        const buttons = parent.querySelectorAll('button');
+        buttons.forEach(b => {
+            b.disabled = true;
+            if (b.getAttribute('data-correct') === 'true') b.classList.add('correct');
+        });
+        if (!isCorrect) btn.classList.add('wrong');
+    }
+
+    function reveal(btn) {
+        // Targets the div immediately after the button
+        const box = btn.nextElementSibling;
+        if (box && box.classList.contains('answer-box')) {
+            box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
